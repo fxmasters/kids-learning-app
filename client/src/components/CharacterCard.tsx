@@ -1,5 +1,7 @@
 import { Card } from '@/components/ui/card';
 import { LearningItem } from '@/lib/data';
+import { getVoiceoversForItem, getSoundEffectById } from '@/lib/audioData';
+import { useSoundEffects } from '@/hooks/useAudio';
 import { Volume2 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -17,12 +19,19 @@ export default function CharacterCard({
   showSound = true,
 }: CharacterCardProps) {
   const [isPlaying, setIsPlaying] = useState(false);
+  const { playEffect } = useSoundEffects();
+  const voiceovers = getVoiceoversForItem(item.id, item.type);
+  const sparklesfx = getSoundEffectById('sfx_sparkle');
 
   const handlePlaySound = (e: React.MouseEvent) => {
     e.stopPropagation();
     setIsPlaying(true);
+    // Play sparkle effect
+    if (sparklesfx) {
+      playEffect(sparklesfx.url);
+    }
     // Simulate sound playing
-    setTimeout(() => setIsPlaying(false), 1000);
+    setTimeout(() => setIsPlaying(false), 2000);
   };
 
   return (
@@ -66,8 +75,20 @@ export default function CharacterCard({
         </div>
       )}
 
+      {/* Audio Playback Section */}
+      {showSound && voiceovers.length > 0 && (
+        <div className="mb-4 p-3 bg-blue-50 rounded-lg border-2 border-blue-200">
+          <p className="text-xs text-blue-700 font-semibold mb-2">
+            🎤 Listen to pronunciation:
+          </p>
+          <p className="text-xs text-blue-600 italic">
+            {voiceovers[0]?.text}
+          </p>
+        </div>
+      )}
+
       {/* Sound Button */}
-      {showSound && item.soundUrl && (
+      {showSound && (
         <button
           onClick={handlePlaySound}
           className={`
@@ -80,7 +101,7 @@ export default function CharacterCard({
           `}
         >
           <Volume2 size={20} />
-          {isPlaying ? 'Playing...' : 'Play Sound'}
+          {isPlaying ? 'Playing...' : 'Play Audio'}
         </button>
       )}
     </Card>

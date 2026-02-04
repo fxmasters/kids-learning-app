@@ -1,6 +1,8 @@
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { QuizQuestion } from '@/lib/data';
+import { getSoundEffectById } from '@/lib/audioData';
+import { useSoundEffects } from '@/hooks/useAudio';
 import { CheckCircle, XCircle } from 'lucide-react';
 import { useState } from 'react';
 import ProgressBar from './ProgressBar';
@@ -15,6 +17,10 @@ export default function QuizGame({ questions, onComplete }: QuizGameProps) {
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [showFeedback, setShowFeedback] = useState(false);
   const [score, setScore] = useState(0);
+  const { playEffect } = useSoundEffects();
+  const correctSfx = getSoundEffectById('sfx_correct_answer');
+  const wrongSfx = getSoundEffectById('sfx_wrong_answer');
+  const levelCompleteSfx = getSoundEffectById('sfx_level_complete');
 
   const currentQuestion = questions[currentQuestionIndex];
   const isAnswerCorrect = selectedAnswer === currentQuestion.correctAnswer;
@@ -27,6 +33,13 @@ export default function QuizGame({ questions, onComplete }: QuizGameProps) {
 
       if (answer === currentQuestion.correctAnswer) {
         setScore(score + 10);
+        if (correctSfx) {
+          playEffect(correctSfx.url);
+        }
+      } else {
+        if (wrongSfx) {
+          playEffect(wrongSfx.url);
+        }
       }
     }
   };
