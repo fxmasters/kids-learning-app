@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { BookOpen, Gamepad2, Lightbulb, Zap } from 'lucide-react';
+import { BookOpen, Gamepad2, Lightbulb, Zap, ArrowLeft } from 'lucide-react';
 import { useLocation } from 'wouter';
 import { useState } from 'react';
 import Tutorial, { TutorialStep } from '@/components/Tutorial';
@@ -77,9 +77,21 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 p-6">
-      {/* Tutorial Modal */}
-      {showTutorial && !tutorialsCompleted && (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50">
+      {/* Back Button */}
+      <div className="p-4">
+        <Button
+          onClick={() => setLocation('/')}
+          variant="outline"
+          className="flex items-center gap-2"
+        >
+          <ArrowLeft size={20} />
+          Back to Start
+        </Button>
+      </div>
+
+      {/* Tutorial Overlay */}
+      {showTutorial && (
         <Tutorial
           steps={tutorialSteps}
           onComplete={handleTutorialComplete}
