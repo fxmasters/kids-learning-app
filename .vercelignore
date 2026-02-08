@@ -1,0 +1,14 @@
+node_modules
+.git
+.gitignore
+README.md
+AUDIO_INTEGRATION_GUIDE.md
+MOBILE_DEPLOYMENT_GUIDE.md
+APP_ARCHITECTURE.md
+QUICK_START.md
+.manus-logs
+screenshots
+android
+ios
+.DS_Store
+*.log
